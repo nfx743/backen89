@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>TIRANGA • 50/50 • MOBILE PREMIUM</title>
+  <!-- Tailwind + Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* RESET & BASE */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    
+    body {
+      background: #0d0f1a;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 200, 50, 0.03) 0%, transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(50, 255, 100, 0.03) 0%, transparent 30%);
+      min-height: 100vh;
+      padding: 8px;
+      padding-bottom: 90px;
+      position: relative;
+    }
+    
+    /* ULTRA SMOOTH TOUCH */
+    * {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    
+    input {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    
+    /* PREMIUM CARDS - BUTTERY SMOOTH */
+    .premium-card {
+      background: rgba(18, 25, 40, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 28px;
+      box-shadow: 
+        0 20px 40px -15px rgba(0, 0, 0, 0.6),
+        inset 0 1px 2px rgba(255, 255, 255, 0.05);
+    }
+    
+    /* GAME TABS - SMOOTH LIKE BUTTER */
+    .game-tab {
+      flex: 1;
+      padding: 14px 0;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      background: rgba(255, 255, 255, 0.03);
+      color: #9ca3af;
+      border: 1px solid rgba(255, 215, 0, 0.05);
+      letter-spacing: 0.3px;
+    }
+    
+    .game-tab.active {
+      background: linear-gradient(145deg, #fbbf24, #f59e0b);
+      color: #0a0c15;
+      font-weight: 800;
+      border-color: #fbbf24;
+      box-shadow: 0 10px 25px -5px rgba(251, 191, 36, 0.4);
+      transform: scale(1.02);
+    }
+    
+    /* BUTTONS - PERFECT TACTILE FEEDBACK */
+    .btn-3d {
+      transition: all 0.08s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4);
+      transform: translateY(0);
+      border-radius: 20px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .btn-3d:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+    }
+    
+    /* NUMBER TILES - PERFECT FOR THUMBS */
+    .number-tile {
+      background: linear-gradient(145deg, #1e2a3a, #131e2c);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 18px;
+      box-shadow: 
+        inset 0 -4px 0 #00000050,
+        0 6px 12px rgba(0, 0, 0, 0.3);
+      transition: all 0.08s ease;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #fbbf24;
+      text-shadow: 0 2px 3px black;
+      width: 100%;
+    }
+    
+    .number-tile:active {
+      transform: scale(0.92);
+      box-shadow: inset 0 -2px 0 #00000050;
+    }
+    
+    /* MINES CELL - PERFECT GRID */
+    .mine-cell {
+      background: linear-gradient(145deg, #253141, #17212b);
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 14px;
+      box-shadow: 
+        inset 0 -3px 0 #00000060,
+        0 5px 8px rgba(0, 0, 0, 0.4);
+      transition: all 0.1s ease;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: bold;
+      width: 100%;
+    }
+    
+    .mine-cell:active {
+      transform: scale(0.9);
+    }
+    
+    .mine-cell.revealed-gem {
+      background: linear-gradient(145deg, #fbbf24, #d97706);
+      color: #0a0c15;
+      box-shadow: 0 0 20px #fbbf24;
+      border-color: #fbbf24;
+    }
+    
+    .mine-cell.revealed-bomb {
+      background: linear-gradient(145deg, #dc2626, #991b1b);
+      color: white;
+      box-shadow: 0 0 25px #dc2626;
+      border-color: #ef4444;
+      animation: shake 0.2s ease;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    
+    /* TIMER - BIG & CLEAR */
+    .timer-display {
+      background: linear-gradient(145deg, #1e2b3c, #15212f);
+      border-radius: 40px;
+      padding: 16px 20px;
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      box-shadow: inset 0 2px 5px #00000050;
+    }
+    
+    /* FLYING PLANE - SMOOTH */
+    .flight-path {
+      transition: left 0.08s linear, bottom 0.08s linear;
+      filter: drop-shadow(0 0 15px #fbbf24);
+      font-size: 3.5rem;
+    }
+    
+    /* HISTORY ITEMS */
+    .history-chip {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 215, 0, 0.08);
+      border-radius: 40px;
+      padding: 8px 16px;
+      min-width: 65px;
+      text-align: center;
+      transition: all 0.1s ease;
+    }
+    
+    .history-chip.win {
+      background: rgba(251, 191, 36, 0.15);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    
+    .history-chip.loss {
+      background: rgba(220, 38, 38, 0.1);
+      border-color: rgba(220, 38, 38, 0.2);
+    }
+    
+    /* FLOATING ELEMENTS */
+    .float-bubble {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    
+    /* TOAST NOTIFICATION */
+    .toast-message {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-weight: 700;
+      z-index: 9999;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      font-size: 1rem;
+      animation: slideDown 0.2s ease;
+    }
+    
+    @keyframes slideDown {
+      from { opacity: 0; transform: translate(-50%, -20px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    
+    /* BALANCE INDICATOR */
+    .balance-badge {
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 40px;
+      padding: 8px 16px;
+    }
+    
+    /* WIN/LOSS FLASH */
+    .flash-win {
+      animation: flashWin 0.3s ease;
+    }
+    
+    .flash-loss {
+      animation: flashLoss 0.3s ease;
+    }
+    
+    @keyframes flashWin {
+      0% { background-color: rgba(251, 191, 36, 0.2); }
+      100% { background-color: transparent; }
+    }
+    
+    @keyframes flashLoss {
+      0% { background-color: rgba(220, 38, 38, 0.2); }
+      100% { background-color: transparent; }
+    }
+    
+    /* BOTTOM NAV */
+    .bottom-nav {
+      background: rgba(18, 25, 40, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 215, 0, 0.1);
+      border-radius: 40px 40px 0 0;
+    }
+    
+    /* INPUT FIELD */
+    .premium-input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 24px;
+      padding: 16px 20px;
+      color: white;
+      font-size: 1rem;
+      width: 100%;
+    }
+    
+    .premium-input:focus {
+      outline: none;
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
+    }
+    
+    /* MOBILE OPTIMIZATIONS */
+    @media (max-width: 360px) {
+      .game-tab { font-size: 0.75rem; padding: 12px 0; }
+      .number-tile { font-size: 1.2rem; }
+      .btn-3d { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========== HEADER ========== -->
+  <div class="premium-card mb-3 p-3 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 bg-gradient-to-br from-orange-500 via-yellow-500 to-green-500 rounded-2xl flex items-center justify-center font-black text-white shadow-lg">🇮🇳</div>
+      <div>
+        <span class="text-xl font-black bg-gradient-to-r from-orange-300 via-yellow-400 to-green-400 bg-clip-text text-transparent">TIRANGA</span>
+        <span class="text-[9px] bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded-full ml-1 align-middle">50/50</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="balance-badge flex items-center gap-2">
+        <i class="fas fa-coins text-yellow-400 text-sm"></i>
+        <span class="font-bold text-base" id="balance">10,000</span>
+      </div>
+      <div class="w-9 h-9 bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl flex items-center justify-center border-2 border-yellow-500/40">
+        <i class="fas fa-user text-sm"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== GAME TABS (PERFECT TOUCH) ========== -->
+  <div class="premium-card mb-4 p-2 flex gap-2">
+    <button class="game-tab active" data-game="wingo">
+      <i class="fas fa-dice mr-1.5"></i>WinGo 30s
+    </button>
+    <button class="game-tab" data-game="aviator">
+      <i class="fas fa-plane mr-1.5"></i>Aviator
+    </button>
+    <button class="game-tab" data-game="mines">
+      <i class="fas fa-bomb mr-1.5"></i>Mines
+    </button>
+  </div>
+
+  <!-- ========== GAME 1: WINGO (30 SEC) ========== -->
+  <div id="wingo-game" class="game-view">
+    <div class="premium-card p-4">
+      <!-- Live Status -->
+      <div class="flex justify-between items-center mb-4">
+        <div class="flex items-center gap-2">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+          </span>
+          <span class="text-xs font-semibold text-green-400">LIVE • 3.2K PLAYERS</span>
+        </div>
+        <div class="text-xs bg-yellow-500/10 text-yellow-400 px-3 py-1.5 rounded-full border border-yellow-500/30">
+          <i class="far fa-clock mr-1"></i>WIN 50%
+        </div>
+      </div>
+
+      <!-- Timer -->
+      <div class="timer-display mb-5 text-center">
+        <div class="text-5xl font-mono font-black text-white" id="timer">00:30</div>
+        <div class="text-xs text-gray-400 mt-1">BETTING CLOSES IN</div>
+        <div class="mt-2 text-[10px] font-mono bg-black/30 px-3 py-1 rounded-full inline-block text-yellow-400">
+          Period: 51855 • <i class="far fa-copy"></i>
+        </div>
+      </div>
+
+      <!-- Big/Small -->
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <button class="bg-gradient-to-b from-blue-600 to-blue-800 py-4 rounded-2xl font-black text-lg btn-3d flex items-center justify-between px-5">
+          <span>BIG</span>
+          <span class="text-sm bg-black/30 px-3 py-1.5 rounded-full">2x</span>
+        </button>
+        <button class="bg-gradient-to-b from-gray-600 to-gray-800 py-4 rounded-2xl font-black text-lg btn-3d flex items-center justify-between px-5">
+          <span>SMALL</span>
+          <span class="text-sm bg-black/30 px-3 py-1.5 rounded-full">2x</span>
+        </button>
+      </div>
+
+      <!-- Colors -->
+      <div class="grid grid-cols-3 gap-2 mb-5">
+        <button class="bg-gradient-to-b from-green-600 to-green-800 py-4 rounded-2xl font-bold btn-3d relative">
+          <span>GREEN</span>
+          <span class="text-xs bg-black/40 px-2 py-0.5 rounded-full ml-2">4x</span>
+        </button>
+        <button class="bg-gradient-to-b from-purple-600 to-purple-800 py-4 rounded-2xl font-bold btn-3d relative">
+          <span>VIOLET</span>
+          <span class="text-xs bg-black/40 px-2 py-0.5 rounded-full ml-2">3x</span>
+        </button>
+        <button class="bg-gradient-to-b from-red-600 to-red-800 py-4 rounded-2xl font-bold btn-3d relative">
+          <span>RED</span>
+          <span class="text-xs bg-black/40 px-2 py-0.5 rounded-full ml-2">2x</span>
+        </button>
+      </div>
+
+      <!-- Numbers -->
+      <div class="mb-4">
+        <div class="flex justify-between text-xs text-gray-400 mb-3">
+          <span><i class="fas fa-hashtag mr-1"></i>NUMBER (0-9)</span>
+          <span class="text-yellow-400">⬆️ 0-4 SMALL | 5-9 BIG</span>
+        </div>
+        <div class="grid grid-cols-5 gap-2">
+          <div class="number-tile" data-num="0">0</div>
+          <div class="number-tile" data-num="1">1</div>
+          <div class="number-tile" data-num="2">2</div>
+          <div class="number-tile" data-num="3">3</div>
+          <div class="number-tile" data-num="4">4</div>
+          <div class="number-tile" data-num="5">5</div>
+          <div class="number-tile" data-num="6">6</div>
+          <div class="number-tile" data-num="7">7</div>
+          <div class="number-tile" data-num="8">8</div>
+          <div class="number-tile" data-num="9">9</div>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div>
+        <div class="flex justify-between text-xs text-gray-400 mb-3">
+          <span><i class="fas fa-history mr-1"></i>LAST 8 RESULTS</span>
+          <span class="text-green-400">⚖️ 50/50</span>
+        </div>
+        <div class="flex gap-2 overflow-x-auto pb-1" id="wingoHistory">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== GAME 2: AVIATOR ========== -->
+  <div id="aviator-game" class="game-view hidden">
+    <div class="premium-card p-4">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-3">
+        <div class="flex items-center gap-2">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-orange-500"></span>
+          </span>
+          <span class="text-xs font-semibold text-orange-400">1.8K TAKING OFF</span>
+        </div>
+        <div class="text-xs bg-purple-500/10 text-purple-300 px-3 py-1.5 rounded-full">
+          50/50 CHANCE
+        </div>
+      </div>
+
+      <!-- Flight Area -->
+      <div class="relative bg-gradient-to-b from-indigo-950 to-black rounded-3xl h-56 mb-4 overflow-hidden border border-yellow-500/15">
+        <!-- Stars -->
+        <div class="absolute inset-0 opacity-30 text-xl">✨✨✨</div>
+        
+        <!-- Plane -->
+        <div class="absolute text-5xl transform -rotate-12 flight-path" id="plane" style="left: 20px; bottom: 30px;">✈️</div>
+        
+        <!-- Multiplier -->
+        <div class="absolute top-4 right-4 text-right">
+          <div class="text-xs text-gray-400 mb-0.5">MULTIPLIER</div>
+          <div class="text-4xl font-black text-yellow-400" id="multiplier">1.00x</div>
+        </div>
+        
+        <!-- Previous Flights -->
+        <div class="absolute bottom-2 left-2 flex gap-1" id="aviatorPrev">
+          <span class="text-xs bg-red-500/30 px-2 py-1 rounded-full">1.23x</span>
+          <span class="text-xs bg-green-500/30 px-2 py-1 rounded-full">2.45x</span>
+          <span class="text-xs bg-red-500/30 px-2 py-1 rounded-full">1.05x</span>
+        </div>
+      </div>
+
+      <!-- Bet Controls -->
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <div class="col-span-2">
+          <input type="number" id="aviatorBet" value="100" class="premium-input" placeholder="Bet amount">
+        </div>
+        <button class="bg-gradient-to-b from-green-600 to-green-800 rounded-2xl font-bold btn-3d" id="placeBetAviator">BET</button>
+      </div>
+
+      <!-- Cashout Button -->
+      <button class="w-full bg-gradient-to-b from-yellow-600 to-yellow-800 py-4 rounded-2xl font-bold btn-3d opacity-50 mb-3" id="cashoutBtn" disabled>CASHOUT</button>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 gap-3 text-center text-sm">
+        <div class="bg-white/5 p-3 rounded-2xl">
+          <div class="text-gray-400 text-xs">ONLINE</div>
+          <div class="font-bold text-yellow-400">1,842</div>
+        </div>
+        <div class="bg-white/5 p-3 rounded-2xl">
+          <div class="text-gray-400 text-xs">CASHED</div>
+          <div class="font-bold text-green-400" id="cashedCount">921</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== GAME 3: MINES ========== -->
+  <div id="mines-game" class="game-view hidden">
+    <div class="premium-card p-4">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-3">
+        <div class="flex items-center gap-2">
+          <i class="fas fa-bomb text-red-400"></i>
+          <span class="text-xs font-semibold">3 MINES • 50/50</span>
+        </div>
+        <div class="text-xs bg-green-500/10 text-green-400 px-3 py-1.5 rounded-full">
+          FAIR PLAY
+        </div>
+      </div>
+
+      <!-- Multiplier Display -->
+      <div class="bg-gradient-to-r from-purple-900/30 to-pink-900/30 rounded-2xl p-4 mb-4 text-center border border-yellow-500/20">
+        <div class="text-xs text-gray-400">CURRENT MULTIPLIER</div>
+        <div class="text-3xl font-black text-yellow-400" id="minesMultiplier">1.00x</div>
+      </div>
+
+      <!-- Mines Grid (5x5) -->
+      <div class="grid grid-cols-5 gap-1.5 mb-4" id="minesGrid"></div>
+
+      <!-- Controls -->
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <div class="col-span-2">
+          <input type="number" id="minesBet" value="100" class="premium-input" placeholder="Bet amount">
+        </div>
+        <button class="bg-gradient-to-b from-green-600 to-green-800 rounded-2xl font-bold btn-3d" id="startMines">START</button>
+      </div>
+
+      <button class="w-full bg-gradient-to-b from-yellow-600 to-yellow-800 py-4 rounded-2xl font-bold btn-3d hidden mb-3" id="cashoutMines">CASHOUT</button>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 gap-3 text-center">
+        <div class="bg-white/5 p-3 rounded-2xl">
+          <div class="text-gray-400 text-xs">GEMS</div>
+          <div class="font-bold text-green-400" id="gemsFound">0</div>
+        </div>
+        <div class="bg-white/5 p-3 rounded-2xl">
+          <div class="text-gray-400 text-xs">MINES</div>
+          <div class="font-bold text-red-400" id="minesLeft">3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== BOTTOM NAV (MOBILE FRIENDLY) ========== -->
+  <div class="bottom-nav fixed bottom-0 left-0 right-0 p-2 grid grid-cols-6 gap-1 text-[11px] text-center z-50">
+    <div class="py-3 text-yellow-400"><i class="fas fa-fire text-lg mb-1 block"></i>Popular</div>
+    <div class="py-3 text-gray-400"><i class="fas fa-dice text-lg mb-1 block"></i>Casino</div>
+    <div class="py-3 text-gray-400"><i class="fas fa-slots text-lg mb-1 block"></i>Slots</div>
+    <div class="py-3 text-gray-400"><i class="fas fa-futbol text-lg mb-1 block"></i>Sports</div>
+    <div class="py-3 text-gray-400"><i class="fas fa-chess text-lg mb-1 block"></i>Rummy</div>
+    <div class="py-3 text-gray-400"><i class="fas fa-fish text-lg mb-1 block"></i>Fishing</div>
+  </div>
+
+  <!-- Floating Bet Slip -->
+  <div class="fixed bottom-24 right-4 w-14 h-14 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-2xl flex items-center justify-center shadow-2xl float-bubble z-50 border-2 border-white/20">
+    <i class="fas fa-receipt text-black text-xl"></i>
+    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">2</span>
+  </div>
+
+  <script>
+    // ========== GLOBAL VARIABLES ==========
+    let balance = 10000;
+    const balanceEl = document.getElementById('balance');
+    
+    // Win/Loss tracking for 50/50
+    let totalBets = 0;
+    let totalWins = 0;
+
+    // ========== TOAST FUNCTION ==========
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      toast.className = 'toast-message';
+      toast.innerText = message;
+      toast.style.background = type === 'win' ? 'linear-gradient(145deg, #fbbf24, #d97706)' : 
+                              type === 'loss' ? 'linear-gradient(145deg, #dc2626, #991b1b)' : 
+                              'linear-gradient(145deg, #2563eb, #1e40af)';
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s';
+        setTimeout(() => toast.remove(), 300);
+      }, 1800);
+    }
+
+    // ========== UPDATE BALANCE ==========
+    function updateBalance(amount, isWin) {
+      balance += amount;
+      balanceEl.innerText = Math.floor(balance).toLocaleString();
+      
+      // Flash effect
+      document.body.classList.add(isWin ? 'flash-win' : 'flash-loss');
+      setTimeout(() => {
+        document.body.classList.remove('flash-win', 'flash-loss');
+      }, 300);
+      
+      // Update win/loss ratio display
+      totalBets++;
+      if (isWin) totalWins++;
+    }
+
+    // ========== GAME SWITCHING ==========
+    const tabs = document.querySelectorAll('.game-tab');
+    const views = {
+      wingo: document.getElementById('wingo-game'),
+      aviator: document.getElementById('aviator-game'),
+      mines: document.getElementById('mines-game')
+    };
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', (e) => {
+        e.preventDefault();
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const game = tab.dataset.game;
+        Object.values(views).forEach(v => v.classList.add('hidden'));
+        views[game].classList.remove('hidden');
+      });
+    });
+
+    // ========== GAME 1: WINGO (50/50) ==========
+    let timer = 30;
+    setInterval(() => {
+      timer = timer > 0 ? timer - 1 : 30;
+      document.getElementById('timer').innerText = `00:${timer.toString().padStart(2, '0')}`;
+    }, 1000);
+
+    // Generate WinGo history (50/50)
+    function generateWingoHistory() {
+      const historyContainer = document.getElementById('wingoHistory');
+      historyContainer.innerHTML = '';
+      
+      for (let i = 0; i < 8; i++) {
+        const isWin = Math.random() < 0.5;
+        const num = Math.floor(Math.random() * 10);
+        const chip = document.createElement('div');
+        chip.className = `history-chip flex-shrink-0 ${isWin ? 'win' : 'loss'}`;
+        chip.innerHTML = `<span class="block text-lg font-bold">${num}</span>
+                         <span class="text-[9px] ${isWin ? 'text-yellow-400' : 'text-red-400'}">${isWin ? 'WIN' : 'LOSS'}</span>`;
+        historyContainer.appendChild(chip);
+      }
+    }
+    generateWingoHistory();
+
+    // WinGo betting
+    document.querySelectorAll('.number-tile, .btn-3d').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e.target.closest('.game-tab')) return;
+        if (balance < 100) {
+          showToast('Insufficient balance!', 'info');
+          return;
+        }
+        
+        // 50/50 chance
+        const isWin = Math.random() < 0.5;
+        
+        if (isWin) {
+          const winAmount = Math.floor(Math.random() * 400) + 200;
+          updateBalance(winAmount, true);
+          showToast(`🎉 YOU WON ₹${winAmount}!`, 'win');
+        } else {
+          updateBalance(-100, false);
+          showToast(`😞 You lost ₹100`, 'loss');
+        }
+        
+        generateWingoHistory(); // Update history
+      });
+    });
+
+    // ========== GAME 2: AVIATOR (50/50) ==========
+    let aviatorInterval;
+    let currentMultiplier = 1.00;
+    let gameActive = false;
+    let betPlaced = false;
+    const plane = document.getElementById('plane');
+    const multiplierEl = document.getElementById('multiplier');
+    const cashoutBtn = document.getElementById('cashoutBtn');
+    const placeBetAviator = document.getElementById('placeBetAviator');
+    const aviatorBet = document.getElementById('aviatorBet');
+    const cashedCount = document.getElementById('cashedCount');
+
+    function startAviatorRound() {
+      if (!betPlaced || gameActive) return;
+      
+      gameActive = true;
+      currentMultiplier = 1.00;
+      cashoutBtn.disabled = false;
+      cashoutBtn.classList.remove('opacity-50');
+      
+      let leftPos = 20;
+      let bottomPos = 30;
+      let crashPoint = 1.5 + Math.random() * 2.5; // Random crash between 1.5x and 4x
+      
+      aviatorInterval = setInterval(() => {
+        if (!gameActive) return;
+        
+        currentMultiplier += 0.02;
+        multiplierEl.innerText = currentMultiplier.toFixed(2) + 'x';
+        
+        leftPos += 4;
+        bottomPos += 1.5;
+        plane.style.left = leftPos + 'px';
+        plane.style.bottom = bottomPos + 'px';
+        
+        // Crash at random point (50/50 chance to reach high)
+        if (currentMultiplier >= crashPoint) {
+          crashAviator(false);
+        }
+      }, 80);
+    }
+
+    function crashAviator(isCashout = false) {
+      clearInterval(aviatorInterval);
+      gameActive = false;
+      
+      if (isCashout) {
+        const winAmount = parseInt(aviatorBet.value) * currentMultiplier;
+        updateBalance(winAmount, true);
+        multiplierEl.innerText = '💰 ' + currentMultiplier.toFixed(2) + 'x';
+        showToast(`🎉 CASHED at ${currentMultiplier.toFixed(2)}x!`, 'win');
+      } else {
+        updateBalance(-parseInt(aviatorBet.value), false);
+        multiplierEl.innerText = '💥 CRASH';
+        showToast(`💥 Crashed at ${currentMultiplier.toFixed(2)}x`, 'loss');
+      }
+      
+      cashoutBtn.disabled = true;
+      cashoutBtn.classList.add('opacity-50');
+      betPlaced = false;
+      
+      // Update cashed count
+      cashedCount.innerText = Math.floor(Math.random() * 500 + 800);
+      
+      setTimeout(() => {
+        multiplierEl.innerText = '1.00x';
+        plane.style.left = '20px';
+        plane.style.bottom = '30px';
+      }, 2000);
+    }
+
+    placeBetAviator.addEventListener('click', () => {
+      if (balance < parseInt(aviatorBet.value)) {
+        showToast('Insufficient balance!', 'info');
+        return;
+      }
+      if (!betPlaced && !gameActive) {
+        betPlaced = true;
+        showToast('✈️ Bet placed!', 'info');
+        setTimeout(() => startAviatorRound(), 1500);
+      }
+    });
+
+    cashoutBtn.addEventListener('click', () => {
+      if (gameActive && betPlaced) {
+        crashAviator(true);
+      }
+    });
+
+    // ========== GAME 3: MINES (50/50) ==========
+    const minesGrid = document.getElementById('minesGrid');
+    const minesMultiplier = document.getElementById('minesMultiplier');
+    const startMines = document.getElementById('startMines');
+    const cashoutMines = document.getElementById('cashoutMines');
+    const minesBet = document.getElementById('minesBet');
+    const gemsFound = document.getElementById('gemsFound');
+    const minesLeft = document.getElementById('minesLeft');
+    
+    let minesBoard = [];
+    let revealedCount = 0;
+    let minesActive = false;
+    let bombCount = 3;
+
+    function generateMines() {
+      minesGrid.innerHTML = '';
+      minesBoard = [];
+      
+      // Place 3 bombs randomly
+      const bombPositions = new Set();
+      while (bombPositions.size < 3) {
+        bombPositions.add(Math.floor(Math.random() * 25));
+      }
+      
+      for (let i = 0; i < 25; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'mine-cell';
+        cell.dataset.index = i;
+        cell.dataset.isBomb = bombPositions.has(i) ? 'true' : 'false';
+        
+        cell.addEventListener('click', () => revealMineCell(cell));
+        minesGrid.appendChild(cell);
+        minesBoard.push(cell);
+      }
+      
+      revealedCount = 0;
+      minesActive = true;
+      minesMultiplier.innerText = '1.00x';
+      gemsFound.innerText = '0';
+      minesLeft.innerText = '3';
+      cashoutMines.classList.add('hidden');
+    }
+
+    function revealMineCell(cell) {
+      if (!minesActive || cell.classList.contains('revealed-gem') || cell.classList.contains('revealed-bomb')) return;
+      
+      const betAmount = parseInt(minesBet.value);
+      if (balance < betAmount) {
+        showToast('Insufficient balance!', 'info');
+        return;
+      }
+      
+      if (cell.dataset.isBomb === 'true') {
+        // Bomb - Loss
+        cell.innerHTML = '💣';
+        cell.classList.add('revealed-bomb');
+        minesActive = false;
+        updateBalance(-betAmount, false);
+        showToast('💥 BOOM! You hit a mine!', 'loss');
+        cashoutMines.classList.add('hidden');
+        setTimeout(() => generateMines(), 1500);
+      } else {
+        // Gem - Win
+        cell.innerHTML = '💎';
+        cell.classList.add('revealed-gem');
+        revealedCount++;
+        
+        gemsFound.innerText = revealedCount;
+        minesLeft.innerText = Math.max(0, 3 - revealedCount);
+        
+        // 50/50 multiplier progression
+        const multiplier = 1.0 + (revealedCount * 0.5);
+        minesMultiplier.innerText = multiplier.toFixed(2) + 'x';
+        
+        if (revealedCount >= 2) {
+          cashoutMines.classList.remove('hidden');
+        }
+        
+        // 50% chance to find all gems
+        if (revealedCount === 3) {
+          const winAmount = betAmount * multiplier;
+          updateBalance(winAmount, true);
+          showToast(`✨ YOU FOUND ALL GEMS!`, 'win');
+          minesActive = false;
+          cashoutMines.classList.add('hidden');
+          setTimeout(() => generateMines(), 1500);
+        }
+      }
+    }
+
+    startMines.addEventListener('click', () => {
+      if (balance < parseInt(minesBet.value)) {
+        showToast('Insufficient balance!', 'info');
+        return;
+      }
+      generateMines();
+    });
+
+    cashoutMines.addEventListener('click', () => {
+      if (minesActive && revealedCount > 0) {
+        const betAmount = parseInt(minesBet.value);
+        const multiplier = 1.0 + (revealedCount * 0.5);
+        const winAmount = betAmount * multiplier;
+        updateBalance(winAmount, true);
+        showToast(`💰 CASHED OUT! Won ₹${Math.floor(winAmount)}`, 'win');
+        minesActive = false;
+        cashoutMines.classList.add('hidden');
+        setTimeout(() => generateMines(), 1000);
+      }
+    });
+
+    // Initialize Mines
+    generateMines();
+  </script>
+</body>
+</html>
